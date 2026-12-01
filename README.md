@@ -13,28 +13,40 @@ IFSC Lages, Ciência da Computação, GCC2, 2026/2. Professor Edinilson da Silva
 
 ## Requisitos
 
-- JDK 17 ou superior (testado com o JDK 21)
+- JDK 17 ou superior
 - Classe de entrada: `br.edu.ifsc.sweetflight.Main`
 
 ## Como compilar e executar
 
-Os comandos são executados na pasta do projeto.
+Execute os comandos na pasta do projeto. Use `javac` e `java` do mesmo JDK.
 
 Windows (PowerShell):
 
 ```powershell
-javac -encoding UTF-8 -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+javac --release 17 -encoding UTF-8 -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
 java -cp out br.edu.ifsc.sweetflight.Main
 ```
 
 Linux ou macOS:
 
 ```bash
-javac -encoding UTF-8 -d out $(find src -name "*.java")
+javac --release 17 -encoding UTF-8 -d out $(find src -name "*.java")
 java -cp out br.edu.ifsc.sweetflight.Main
 ```
 
 No NetBeans: **File > Open Project**, escolher a pasta e executar a classe `Main`.
+
+## Teste de integração do console
+
+No terminal PowerShell da IDE, execute o comando abaixo trocando o caminho pela pasta do JDK que deseja verificar. O script usa o compilador e o Java desse mesmo JDK.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\test-console.ps1 -JdkHome 'C:\caminho\para\o\jdk'
+```
+
+O teste compila o projeto com `--release 17` em uma pasta temporária e executa o cenário `SF101` com os passageiros fictícios Ana e Bruno. Ele verifica a venda, a recusa por lotação, as consultas, o cancelamento, a vaga liberada e o total confirmado. Uma divergência encerra o teste com erro e identifica a etapa que falhou.
+
+O cenário foi verificado no Windows com os JDKs 17.0.19, 18.0.2.1 e 21.0.11.
 
 ## Organização
 
